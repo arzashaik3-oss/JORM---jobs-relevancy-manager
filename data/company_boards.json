@@ -1,0 +1,17 @@
+{
+  "_note": "Employers' own job boards, looked up by web search (13 Dec 2026) for ads that only led to Adzuna/Himalayas/WWR. company name: [ats, board]. A wrong board only fails to match the job title.",
+  "HighLevel": ["lever", "gohighlevel"],
+  "Sprinto": ["lever", "Sprinto"],
+  "Outreach": ["lever", "outreach"],
+  "Outreach.io": ["lever", "outreach"],
+  "Clari": ["lever", "clari"],
+  "Mercury": ["greenhouse", "mercury"],
+  "Smartsheet": ["greenhouse", "smartsheet"],
+  "6sense": ["greenhouse", "6sense"],
+  "Instacart": ["greenhouse", "instacart"],
+  "Upstart": ["greenhouse", "upstart"],
+  "MongoDB": ["greenhouse", "mongodb"],
+  "Teach For All": ["greenhouse", "teachforall"],
+  "Bosch Group": ["smartrecruiters", "BoschGroup"],
+  "WirelessCar": ["teamtailor", "https://career.wirelesscar.com"]
+}

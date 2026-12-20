@@ -1,0 +1,121 @@
+# THE QUESTIONS FILE: your private answers to the questions job forms ask. Every answer is empty: fill in yours after
+# each colon (or run `python -m jobagent.cli setup`, which asks you each question and writes this file).
+# Leave an answer empty to skip it: the agent then asks you when a form needs it. This file stays on your computer.
+#
+# The agent only ever answers a form with what you write here, in config.yaml `profile:` and in your resume PDFs.
+# Leave a value empty ("") when you don't want it answered: the question is then queued for you instead of guessed.
+# Choice answers may list alternatives separated by | (the form's own wording is matched), e.g. "Male|Man".
+
+# --- availability -------------------------------------------------------------------------------------------------
+start_date: ""                 # When can you start? e.g. "Immediately", "1 month after offer"
+timeline: ""                   # Any constraints on the hiring timeline? one sentence, e.g. "No constraints."
+caregiving: ""                 # Do you have caregiving responsibilities that affect working hours? Yes / No
+adjustments: ""                # Do you need adjustments / accommodations for interviews? e.g. "No"
+consent_all: true              # Tick every acknowledgement / consent / privacy box (never marketing opt-ins or right-to-work claims)?
+
+# --- salary (annual, gross) ---------------------------------------------------------------------------------------
+salary_expectations: {}        # Your expected salary per currency, numbers only, e.g. {EUR: 65000, GBP: 60000, USD: 120000}
+                               # Any currency not listed is answered "Negotiable".
+expected_ctc_india: ""         # Only if you live in India: expected CTC as text, e.g. "30 LPA"
+expected_ctc_india_lpa: ""     # Only if you live in India: the same as a number of lakhs, e.g. 30
+
+# --- skills and experience (used for Yes/No and level questions) ------------------------------------------------------
+sql_level: ""                  # Your SQL level, e.g. "Advanced", "Intermediate", "None"
+tech_fluency: ""               # How technical are you? e.g. "Shipped production code", "Read code, don't write it"
+ai_product_level: ""           # Your hands-on level with AI products, e.g. "I have owned an LLM-powered feature end to end"
+third_party_apis: ""           # Have you worked with third-party APIs? Yes / No
+product_types: []              # Product types you have worked on, e.g. [B2B, SaaS, Consumer, Platform, Payments]
+startup: ""                    # Have you worked at an early-stage startup? Yes / No
+funding_stages: ""             # Answer for "which company stages have you worked in?", e.g. "Large public companies"
+languages: {}                  # Languages and levels, e.g. {English: proficient, German: basic}
+shifts_ok: ""                  # Are you OK with shift / on-call work? Yes / No
+people_management: ""          # One sentence on line management, e.g. "I have line-managed 3 direct reports." ("" = none)
+analytics_tools: []            # e.g. [Google Analytics, Tableau]
+stated_tools: {}             # tools you know beyond your resume skills, with level, e.g. {VBA: Advanced, Excel: Advanced}
+topic_years: {}              # years of experience in specific areas, e.g. {"data analysis": 5, "process improvement": 2}
+employer_industries: {}      # industries of your employers, for "experience in the X domain?" questions, e.g. {"Acme Bank": [banking, financial services]}
+heard_about_fallback: ""     # "How did you hear about us?" when the list has no company-website choice, e.g. LinkedIn (leave empty to answer yourself)
+essential_functions: ""      # "Can you perform the essential functions of the job with or without reasonable accommodation?" Yes / No (empty = you answer)
+employee_relationships: ""   # "Close personal relationships / shared financial interests with an employee of the company?" Yes / No (empty = you answer)
+experimentation_tools: ""      # e.g. "Optimizely", "In-house tools only"
+prioritisation_frameworks: []  # e.g. [RICE, MoSCoW]
+ai_tools: []                   # e.g. [ChatGPT, Claude, GitHub Copilot]
+b2b_portal_roadmap: ""         # Have you owned a B2B portal / dashboard / SaaS roadmap? Yes / No / ""
+hardware_software_programs: "" # Have you run programs spanning hardware and software? Yes / No / ""
+reverse_logistics: ""          # Experience with returns / reverse logistics? Yes / No / ""
+ecommerce_experience: ""       # Your e-commerce experience in 2-3 sentences, ONLY facts from your resume ("" = not asked)
+work_environment: ""           # "What type of company have you mostly worked in?", e.g. "Product company", "Consulting", "Agency"
+laptop_preference: ""          # Mac / Windows / ""
+
+# --- address (only used when a form asks for it) --------------------------------------------------------------------
+address:
+  line1: ""
+  city: ""
+  state: ""
+  postal_code: ""
+  country: ""
+
+# --- legal / background -------------------------------------------------------------------------------------------
+criminal_convictions: ""       # Any unspent criminal convictions? "No" or leave "" to answer each time yourself
+financial_adverse_history: ""  # Any CCJ / bankruptcy / debt arrangement? "No" or ""
+dismissed_from_employment: ""  # Ever dismissed from a job? "No" or ""
+passport: ""                   # Do you hold a valid passport? Yes / No
+visa_refused: ""               # Ever been refused a visa? Yes / No / ""
+driving_licence: ""            # e.g. "Yes, I hold a full driving licence." / "No"
+us_i9_verification: ""         # Can you provide documents for US I-9 verification if hired? Yes / No / ""
+date_of_birth: ""              # YYYY-MM-DD, only for forms that require it ("" = never shared)
+
+# --- diversity (voluntary questions) ------------------------------------------------------------------------------
+diversity_default: "Prefer not to say"    # used for any diversity question you leave empty below
+diversity_yesno_default: ""
+communities: ""                # "None" to answer 'None of the above' to community-membership questions
+met_at_event: ""               # "Have we met you at an event?" Yes / No
+eeo:
+  pronouns: ""                 # e.g. "She/her"
+  age: ""
+  gender: ""                   # alternatives allowed, e.g. "Female|Woman"
+  transgender: ""
+  orientation: ""
+  ethnicity: ""                # alternatives allowed, e.g. "Asian|South Asian"
+  veteran: ""                  # e.g. "I am not a protected veteran|not a veteran|No"
+  disability: ""               # e.g. "No, I do not have a disability|No"
+parents_education: ""          # Highest education of your parents (social-mobility questions), or ""
+
+# --- short texts (your own words; {company} and {role} are filled in per job) ------------------------------------
+looking_for_pm: ""             # 1-2 sentences: the product role you are looking for
+looking_for_program: ""        # 1-2 sentences: the program role you are looking for
+why_abroad: ""                 # 1-2 sentences: why you want to work abroad
+top_achievement: ""            # 1-2 sentences: your top achievement, facts from your resume only
+ai_usage: ""                   # 1-2 sentences: how you use AI at work
+side_project: ""               # 1-2 sentences, or ""
+closing_note: ""               # A short closing line for free-text boxes
+why_pm: ""                     # "Why this company / role?" template for product roles (use {company} and {role})
+why_program: ""                # the same for program roles
+in_person_interviews: ""       # e.g. "I can attend in person or by video."
+name_pronunciation: ""         # e.g. "JAY-n DOH"
+github: ""                     # link to show for GitHub questions
+portfolio_url: ""              # link to show for portfolio / website questions
+fallback:
+  short: "N/A"
+  number: "Happy to share details in an interview"
+  long: ""                     # used when nothing else fits a long question; "" = queue it for you instead
+  exercise: ""                 # reply when a form asks you to do a task, or "" to queue it
+
+# --- education ------------------------------------------------------------------------------------------------------
+education:                     # your highest degree
+  school: ""
+  school_search: []            # other names a school list may use, e.g. [MIT, Massachusetts Institute of Technology]
+  degree: ""                   # e.g. "Master of Science (MSc)"
+  discipline: ""               # e.g. "Computer Science"
+  start: ""                    # YYYY-MM
+  end: ""                      # YYYY-MM
+education_bachelor:            # your first degree (leave empty if the same as above)
+  school: ""
+  degree: ""
+  discipline: ""
+  start: ""
+  end: ""
+gpa_bachelor: ""               # e.g. "3.6/4" ("" = never shared)
+gpa_mba: ""                    # GPA of the degree above, e.g. "3.8/4"
+work_from: "job office"
+travel_ok: ""                  # e.g. "any", "up to 25%"

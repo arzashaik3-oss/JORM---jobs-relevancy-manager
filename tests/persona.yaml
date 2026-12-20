@@ -1,0 +1,88 @@
+# A FICTIONAL applicant used only by the tests. Not a real person.
+first_name: Sam
+middle_name: ""
+last_name: Rivera
+full_name: Sam Rivera
+email: sam.rivera@example.com
+phone: "+91 9000012345"
+linkedin: "https://www.linkedin.com/in/sam-rivera-example"
+github: "https://github.com/sam-rivera-example"
+work_mode: "Work from Office"
+work_history:
+  - {company: Acme Bank, title: Lead Product Analyst, start: 2026-07, end: present}
+  - {company: Globex, title: Product Manager, start: 2025-08, end: 2026-06}
+  - {company: Initech, title: Product Owner, start: 2020-11, end: 2024-03}
+exact_dates: "B.Tech Computer Science, Sample Institute of Technology: Aug 2016 - Sep 2020. Initech: Nov 2020 - Mar 2024. MBA, Example Institute of Management: Mar 2024 - Apr 2025. Globex: Aug 2025 - Jun 2026. Acme Bank: Jul 2026 - present."
+location: Pune, India
+country: India
+home_country: IN
+nationality: Indian
+citizenship: India
+city_aliases: [Poona]
+country_aliases: [Inde, Indien, Índia, Indie, Intia]
+timezone: "IST (UTC+5:30)"
+timezone_aliases: [IST, Asia/Kolkata, Asia/Calcutta, "+05:30", "+5:30"]
+current_company: Acme Bank
+current_title: Lead Product Analyst
+needs_sponsorship: true
+willing_to_relocate: true
+authorized_countries: [India]
+notice_period: "Immediate"
+current_salary: ""
+salary_expectation: ""
+median_salary: {}
+years_experience: "5"
+highest_education: "Master of Business Administration (MBA)"
+heard_about: Company careers page
+start_date: Immediately
+adjustments: "No"
+consent_all: true
+expected_ctc_india: 35 LPA
+expected_ctc_india_lpa: 35
+salary_expectations: {EUR: 70000, GBP: 65000, USD: 130000, SGD: 110000, AED: 400000, CHF: 90000, AUD: 110000, CAD: 90000, PLN: 220000}
+sql_level: Advanced
+tech_fluency: Shipped production code
+product_types: [B2B, SaaS, Platform, Payments]
+languages: {English: proficient, German: basic}
+people_management: I have line-managed 2 direct reports.
+address: {line1: Pune, city: Pune, state: Maharashtra, postal_code: "411001", country: India}
+criminal_convictions: "No"
+diversity_default: Prefer not to say
+communities: None
+met_at_event: "No"
+eeo:
+  pronouns: They/them
+  gender: Male|Man
+  ethnicity: Asian|South Asian|Indian
+  veteran: I am not a protected veteran|not a veteran|No
+  disability: No, I do not have a disability|No
+education:
+  school: Example Institute of Management
+  school_search: [Example Institute of Management, EIM]
+  degree: Master of Business Administration (MBA)
+  discipline: Business Administration
+  start: 2024-03
+  end: 2025-04
+education_bachelor:
+  school: Sample Institute of Technology
+  degree: Bachelor of Technology (B.Tech)
+  discipline: Computer Science
+  start: 2016-08
+  end: 2020-09
+gpa_bachelor: 8.1/10
+gpa_mba: 3.6/4
+financial_adverse_history: "No"
+dismissed_from_employment: "No"
+analytics_tools: [Google Analytics, Tableau]
+ai_tools: [ChatGPT, Claude]
+b2b_portal_roadmap: "Yes"
+hardware_software_programs: "Yes"
+laptop_preference: Mac
+portfolio_url: "https://example.com/portfolio"
+work_from: job office
+travel_ok: any
+funding_stages: "Large public companies"
+parents_education: "MA/MSc"
+work_environment: Startup environment
+reverse_logistics: "Yes"
+home_regions: [APAC, Asia, Asia Pacific]

@@ -1,0 +1,422 @@
+countries: [NL, IE, SE, DE, DK, GB, AU, JP, US, CH, ES, PT, PL, FR, AT, BE, LU, FI, "NO", IT, CA, NZ, SG, AE, IN]   # countries to search (2-letter codes); your home country needs no sponsorship
+resolve_budget: 300          # companies whose own job board is looked up per run (listings without ad text); the rest wait for the next run
+llm_score_top: 0               # old AI re-score: replaced by the fit check (thresholds.apply_min_score)
+alert_days: 3               # how many days of LinkedIn/Indeed/etc. alert emails to read each fetch
+exclude_companies: []      # companies never applied to, e.g. your current employer: ["Acme Corp"]
+resume_format: pdf
+reuse_tailored: true
+reuse_resume_min_score: 9.0
+autonomy: full              # full = submit on any ATS without approval; strict = only auto_submit_ats
+limits:
+  daily_target: 5000        # successful submissions per UTC day; the run stops when reached
+  startups: allow
+  web_search: true
+  max_per_company_30d: 1000
+  one_per_role: false
+  amazon_countries: []      # empty = Amazon jobs anywhere; or limit them, e.g. [GB, DE, AU]
+  country_priority: [NL, IE, DE, GB, DK, SE, CH, LU, FI, "NO", AT, BE, FR, ES, PT, IT, PL, SG, AE, AU, NZ, CA, JP]   # applied in this order (put your home country first); any other country next; US last
+  max_attempts: 3
+  workers: 8
+  fetch_while_applying: true
+  fetch_threads: 8             # source groups fetched at the same time (Adzuna stays one call at a time inside its group)
+  board_threads: 8             # company boards read at the same time
+  prepare_every_s: 600
+  linkedin: true
+  linkedin_hours: 24         # while fetching: how often new postings are filtered, scored and fit-checked
+  pace_seconds: 3           # per-worker pause between applications
+  ats_error_breaker: 8      # consecutive errors on one ATS before pausing it
+  ats_pause_seconds: 300    # ...for this long, then it is retried (a Wi-Fi drop no longer ends a site for the whole run)
+thresholds:
+  apply_min_score: 7.0
+  prefilter_min: 6.0        # keyword overlap needed before the fit check runs (saves AI calls on obvious mismatches)
+  fit_required: true        # never apply on keywords alone; jobs wait if the fit check can't run
+  apply_min_score_in: 7.0   # bar for jobs in your home country
+  tailor_target: 9.0
+  max_applies_per_run: 100000
+auto_submit_ats: [greenhouse, lever]
+mode: dry-run               # dry-run | live
+search_queries:
+  - product manager
+  - technical program manager
+  - forward deployed strategist
+  - deployment strategist
+  - program manager
+  - product owner
+  - business transformation
+# Company career boards (ATS public JSON). Add as many as you like: {ats: greenhouse|lever|ashby|smartrecruiters|recruitee|workable, token: slug}
+# Company career pages that are not on a known ATS: read via schema.org JobPosting data (robots.txt respected)
+# Large employers that run their careers site on Workday (many visa sponsors do). More are learned automatically from Workday links
+# seen in job ads. An address that turns out wrong simply returns no jobs.
+workday_boards:
+  - {company: Philips, url: "https://philips.wd3.myworkdayjobs.com/jobs-and-careers"}
+  - {company: ING, url: "https://ing.wd3.myworkdayjobs.com/ICSNLGEN"}
+  - {company: Salesforce, url: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"}
+  - {company: Workday, url: "https://workday.wd5.myworkdayjobs.com/Workday"}
+  - {company: Mastercard, url: "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"}
+  - {company: PayPal, url: "https://paypal.wd1.myworkdayjobs.com/jobs"}
+  - {company: NVIDIA, url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"}
+  - {company: Adobe, url: "https://adobe.wd5.myworkdayjobs.com/external_experienced"}
+  - {company: Autodesk, url: "https://autodesk.wd1.myworkdayjobs.com/Ext"}
+  - {company: Thomson Reuters, url: "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site"}
+  - {company: Novartis, url: "https://novartis.wd3.myworkdayjobs.com/Novartis_Careers"}
+  - {company: Intel, url: "https://intel.wd1.myworkdayjobs.com/External"}
+  - {company: Dell, url: "https://dell.wd1.myworkdayjobs.com/External"}
+  - {company: HP, url: "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite"}
+  - {company: Clio, url: "https://clio.wd3.myworkdayjobs.com/ClioCareerSite"}
+  - {company: Postman, url: "https://postman.wd108.myworkdayjobs.com/careers"}
+  - {company: BrowserStack, url: "https://browserstack.wd3.myworkdayjobs.com/External"}
+  - {company: Tricentis, url: "https://tricentis.wd1.myworkdayjobs.com/Tricentis_Careers"}
+  - {company: Capital One, url: "https://capitalone.wd12.myworkdayjobs.com/Capital_One"}
+  - {company: Walmart, url: "https://walmart.wd5.myworkdayjobs.com/WalmartExternal"}
+  - {company: Target, url: "https://target.wd5.myworkdayjobs.com/targetcareers"}
+  - {company: Intuit, url: "https://intuit.wd1.myworkdayjobs.com/Intuit"}
+  - {company: eBay, url: "https://ebay.wd5.myworkdayjobs.com/apply"}
+  - {company: Expedia Group, url: "https://expedia.wd108.myworkdayjobs.com/search"}
+  - {company: Booking Holdings, url: "https://bookingholdings.wd5.myworkdayjobs.com/BKNG"}
+  - {company: Macquarie Group, url: "https://mq.wd3.myworkdayjobs.com/CareersatMQ"}
+  - {company: Telstra, url: "https://telstra.wd3.myworkdayjobs.com/Telstra_Careers"}
+  - {company: Woolworths Group, url: "https://wowcareers.wd3.myworkdayjobs.com/WOW_Careers"}
+  - {company: NAB, url: "https://nab.wd3.myworkdayjobs.com/nab"}
+  - {company: Westpac, url: "https://westpac.wd3.myworkdayjobs.com/westpac"}
+  - {company: Commonwealth Bank, url: "https://cba.wd3.myworkdayjobs.com/CBA"}
+  - {company: ANZ, url: "https://anz.wd3.myworkdayjobs.com/ANZ_Careers"}
+  - {company: Fisher & Paykel Healthcare, url: "https://fphcare.wd3.myworkdayjobs.com/FPH_Careers"}
+career_sites: []      # e.g. https://careers.example.com/jobs
+probe_leads: true     # companies seen via aggregators get their own job board probed
+lead_probe_limit: 800
+boards:
+  - {ats: greenhouse, token: stripe}
+  - {ats: greenhouse, token: datadog}
+  - {ats: greenhouse, token: mongodb}
+  - {ats: greenhouse, token: elastic}
+  - {ats: greenhouse, token: gitlab}
+  - {ats: greenhouse, token: cloudflare}
+  - {ats: greenhouse, token: databricks}
+  - {ats: greenhouse, token: airbnb}
+  - {ats: lever, token: spotify}
+  - {ats: lever, token: palantir}
+  - {ats: ashby, token: notion}
+  - {ats: ashby, token: ramp}
+  - {ats: smartrecruiters, token: Visa}
+  - {ats: recruitee, token: bunq}
+  # --- added from the MIT-licensed career-ops portal list (https://github.com/career-ops-hq/career-ops) ---
+  - {ats: greenhouse, token: anthropic}   # Anthropic
+  - {ats: greenhouse, token: polyai}   # PolyAI
+  - {ats: ashby, token: parloa}   # Parloa
+  - {ats: greenhouse, token: intercom}   # Intercom
+  - {ats: greenhouse, token: humeai}   # Hume AI
+  - {ats: ashby, token: elevenlabs}   # ElevenLabs
+  - {ats: ashby, token: deepgram}   # Deepgram
+  - {ats: ashby, token: vapi}   # Vapi
+  - {ats: ashby, token: bland}   # Bland AI
+  - {ats: greenhouse, token: airtable}   # Airtable
+  - {ats: greenhouse, token: vercel}   # Vercel
+  - {ats: ashby, token: temporal}   # Temporal
+  - {ats: greenhouse, token: arizeai}   # Arize AI
+  - {ats: ashby, token: runpod}   # RunPod
+  - {ats: greenhouse, token: coreweave}   # Weights & Biases (CoreWeave)
+  - {ats: greenhouse, token: gleanwork}   # Glean
+  - {ats: greenhouse, token: ada18}   # Ada
+  - {ats: ashby, token: sierra}   # Sierra
+  - {ats: ashby, token: decagon}   # Decagon
+  - {ats: ashby, token: lindy}   # Lindy
+  - {ats: greenhouse, token: speechmatics}   # Speechmatics
+  - {ats: ashby, token: n8n}   # n8n
+  - {ats: ashby, token: zapier}   # Zapier
+  - {ats: greenhouse, token: boomilp}   # Boomi
+  - {ats: ashby, token: cohere}   # Cohere
+  - {ats: ashby, token: langchain}   # LangChain
+  - {ats: ashby, token: pinecone}   # Pinecone
+  - {ats: ashby, token: mistral.ai}   # Mistral AI
+  - {ats: greenhouse, token: later}   # Later
+  - {ats: greenhouse, token: safariai}   # Safari AI
+  - {ats: greenhouse, token: hootsuite}   # Hootsuite
+  - {ats: ashby, token: klue}   # Klue
+  - {ats: ashby, token: glacis-ai}   # Glacis AI
+  - {ats: lever, token: sanctuary}   # Sanctuary AI
+  - {ats: workable, token: semios}   # Semios
+  - {ats: ashby, token: attio}   # Attio
+  - {ats: lever, token: tinybird}   # Tinybird
+  - {ats: lever, token: clarity-ai}   # Clarity AI
+  - {ats: ashby, token: perk}   # Travelperk
+  - {ats: recruitee, token: channable}   # Channable
+  - {ats: ashby, token: AlephAlpha}   # Aleph Alpha
+  - {ats: ashby, token: DeepL}   # DeepL
+  - {ats: ashby, token: black-forest-labs}   # Black Forest Labs
+  - {ats: greenhouse, token: helsing}   # Helsing
+  - {ats: greenhouse, token: celonis}   # Celonis
+  - {ats: greenhouse, token: contentful}   # Contentful
+  - {ats: ashby, token: GetYourGuide}   # GetYourGuide
+  - {ats: greenhouse, token: hellofresh}   # HelloFresh
+  - {ats: greenhouse, token: n26}   # N26
+  - {ats: greenhouse, token: traderepublicbank}   # Trade Republic
+  - {ats: greenhouse, token: sumup}   # SumUp
+  - {ats: ashby, token: qonto}   # Qonto
+  - {ats: ashby, token: forto}   # Forto
+  - {ats: ashby, token: lakera.ai}   # Lakera
+  - {ats: greenhouse, token: scandit}   # Scandit
+  - {ats: ashby, token: cradlebio}   # Cradle
+  - {ats: workable, token: huggingface}   # Hugging Face
+  - {ats: ashby, token: photoroom}
+  - {ats: lever, token: pigment}   # Pigment
+  - {ats: lever, token: diabolocom}   # Diabolocom
+  - {ats: ashby, token: doctolib}   # Doctolib
+  - {ats: ashby, token: wayve}   # Wayve
+  - {ats: greenhouse, token: isomorphiclabs}   # Isomorphic Labs
+  - {ats: greenhouse, token: physicsx}   # PhysicsX
+  - {ats: greenhouse, token: stabilityai}   # Stability AI
+  - {ats: ashby, token: synthesia}   # Synthesia
+  - {ats: ashby, token: faculty}   # Faculty
+  - {ats: ashby, token: causaly}   # Causaly
+  - {ats: ashby, token: lovable}   # Lovable
+  - {ats: ashby, token: legora}   # Legora
+  - {ats: ashby, token: mollie}   # Mollie
+  - {ats: lever, token: contentsquare}   # Hotjar
+  - {ats: ashby, token: toggl}   # Toggl
+  - {ats: ashby, token: todoist-inc}   # Doist
+  - {ats: ashby, token: corti}   # Corti
+  - {ats: ashby, token: pleo}   # Pleo
+  - {ats: greenhouse, token: amplemarket}   # Amplemarket
+  - {ats: ashby, token: perplexity}   # Perplexity
+  - {ats: ashby, token: claylabs}   # Clay Labs
+  - {ats: ashby, token: runway-ml}   # Runway
+  - {ats: greenhouse, token: hightouch}   # Hightouch
+  - {ats: ashby, token: workos}   # WorkOS
+  - {ats: ashby, token: supabase}   # Supabase
+  - {ats: ashby, token: resend}   # Resend
+  - {ats: ashby, token: clerk}   # Clerk
+  - {ats: ashby, token: inngest}   # Inngest
+  - {ats: greenhouse, token: planetscale}   # PlanetScale
+  - {ats: lever, token: getir}   # Getir
+  - {ats: greenhouse, token: moniepoint}   # Moniepoint
+  - {ats: greenhouse, token: jumia}   # Jumia
+  - {ats: ashby, token: andela}   # Andela
+  - {ats: ashby, token: nubank}   # Nubank
+  - {ats: greenhouse, token: clara}   # Clara
+  - {ats: lever, token: dlocal}   # dLocal
+  - {ats: greenhouse, token: ebanx}   # EBANX
+  - {ats: lever, token: yuno}   # Yuno
+  - {ats: ashby, token: addi}   # Addi
+  - {ats: workable, token: platzi}   # Platzi
+  - {ats: lever, token: deuna}   # Deuna
+  - {ats: greenhouse, token: cobre}   # Cobre
+  - {ats: ashby, token: simetrik}   # Simetrik
+  - {ats: lever, token: lahaus}   # La Haus
+  - {ats: greenhouse, token: huntress}   # Huntress
+  - {ats: lever, token: sophos}   # Sophos
+  - {ats: greenhouse, token: wizinc}   # Wiz
+  - {ats: greenhouse, token: abnormalsecurity}   # Abnormal Security
+  - {ats: ashby, token: 1password}   # 1Password
+  - {ats: greenhouse, token: chainguard}   # Chainguard
+  - {ats: ashby, token: semgrep}   # Semgrep
+  - {ats: greenhouse, token: bishopfox}   # Bishop Fox
+  - {ats: greenhouse, token: praetorian}   # Praetorian
+  - {ats: lever, token: coalfire}   # Coalfire
+  - {ats: greenhouse, token: bugcrowd}   # Bugcrowd
+  - {ats: ashby, token: hackerone}   # HackerOne
+  - {ats: smartrecruiters, token: freshworks}   # Freshworks
+  - {ats: workable, token: epay}   # epay, a Euronet company (payments, Munich / Hamburg)
+  - {ats: smartrecruiters, token: BoschGroup}   # Bosch
+  - {ats: smartrecruiters, token: IKEA}   # IKEA
+  - {ats: smartrecruiters, token: ServiceNow}   # ServiceNow
+
+# VC portfolio job boards (jobs at many startups per board). From the career-ops project list (MIT).
+getro_boards:
+  - {name: b2venture, url: "https://jobs.b2venture.vc/jobs"}
+  - {name: Cherry Ventures, url: "https://talent.cherry.vc/jobs"}
+  - {name: Atomico, url: "https://careers.atomico.com/jobs"}
+  - {name: Earlybird, url: "https://jobs.earlybird.com/jobs"}
+  - {name: Speedinvest, url: "https://careers.speedinvest.com/jobs"}
+  - {name: HV Capital, url: "https://hv.getro.com/jobs"}
+  - {name: Point Nine, url: "https://jobs.pointnine.com/jobs"}
+  - {name: Insight Partners, url: "https://jobs.insightpartners.com/jobs", max_pages: 120}
+  - {name: Andreessen Horowitz, url: "https://jobs.a16z.com/jobs"}
+  - {name: Accel, url: "https://jobs.accel.com/jobs"}
+  - {name: General Catalyst, url: "https://jobs.generalcatalyst.com/jobs"}
+  - {name: Greylock, url: "https://jobs.greylock.com/jobs"}
+  - {name: Lightspeed, url: "https://jobs.lsvp.com/jobs"}
+  - {name: Sequoia, url: "https://jobs.sequoiacap.com/jobs"}
+  - {name: Balderton, url: "https://careers.balderton.com/jobs"}
+  - {name: Blackbird (AU/NZ), url: "https://jobs.blackbird.vc/jobs"}
+  - {name: AirTree (AU), url: "https://jobs.airtree.vc/jobs"}
+  - {name: Peak XV (IN/SG), url: "https://careers.peakxv.com/jobs"}
+# SmartRecruiters, Recruitee, Personio, Teamtailor) is looked up once and then read on every run. Names whose board
+# isn't on those systems are skipped automatically. Add any company you like.
+seed_probe_limit: 1000
+register_probe_limit: 300    # companies from the official sponsor registers (UK, NL, DK, IE, US, CA) checked per run
+seed_companies:
+  PL: [Allegro, Docplanner, Booksy, Brainly, Revolut, Ocado Technology, Netguru, STX Next, LiveChat, Text, Packhelp, Zowie, Synerise, ElevenLabs, Codete, Glovo, Bolt, Wolt, Spotify, Intel, Google, Microsoft, Vercel, Tooploox]
+  CA: [Shopify, Wealthsimple, Cohere, Clio, Faire, Wattpad, Hootsuite, Lightspeed Commerce, Nuvei, Dapper Labs, Koho, Neo Financial,
+       Wave Financial, Ada Support, PointClickCare, Thinkific, Jobber, Vena Solutions, ApplyBoard, Benevity, Coveo, Unity, Ritual,
+       League, Properly, Borrowell, Float, Clearco, Fullscript, Tealbook, Top Hat, D2L, Kinaxis, Ecobee, Hopper, Mogo, Questrade,
+       Trulioo, Klue, Visier, Later, Dialogue, Maple, Tribal Scale, Swish Analytics, 1Password, Cohere Health, Arctic Wolf, Geotab,
+       Faire Wholesale, Instacart, Wealthica, Sonder, Bench Accounting, Paymentus, Flipp, Plooto, Certn, Felix Health]
+  AU: [Canva, Atlassian, Airwallex, SafetyCulture, Culture Amp, Employment Hero, Linktree, Deputy, Rokt, Immutable, Go1, Tyro,
+       Afterpay, Zip Co, Judo Bank, Up Bank, Xero, Envato, Buildkite, Octopus Deploy, Seek, REA Group, Canva Australia, Prospa,
+       Airtasker, Hipages, Lendi, Simple Machines, Harrison.ai, Eucalyptus, Mr Yum, Mable, Hnry, Leonardo.Ai, Pet Circle, Brighte, Wise, Amazon, Google, Microsoft, Commonwealth Bank, ANZ, Macquarie Group, Block, TechnologyOne, MYOB, Woolworths Group, Telstra, Optus, NAB, Westpac]
+  NZ: [Xero, Rocket Lab, Halter, Tracksuit, Vend, Pushpay, Sharesies, Partly, Hnry, Dawn Aerospace, Mint Innovation, Timely, Parkable, Canva, Amazon, Microsoft, Google, Datacom, Trade Me, "Fisher & Paykel", Fonterra, Air New Zealand, ANZ, ASB Bank, BNZ, Westpac New Zealand, Lightspeed Commerce, Serko, Vista Group, Gallagher, Rakon, Spark New Zealand, Wise, Atlassian]
+  SG: [Grab, Sea, Shopee, Carousell, Ninja Van, Airwallex, Nium, Thunes, Advance Intelligence Group, PatSnap, Xendit, StashAway,
+       Endowus, Funding Societies, Aspire, Rapyd, Trax, Glints, Ascenda, Coda Payments, ShopBack, Foodpanda, Lazada, Zilingo,
+       Thoughtworks, Stripe, Wise, Revolut, ByteDance, Binance, Crypto.com, OKX, Coinhako, YouTrip, Atome, Fazz, Matchmove]
+  AE: [Careem, Kitopi, Tabby, Tamara, Talabat, Noon, Property Finder, Bayut, Dubizzle, Anghami, Sarwa, Pure Harvest, Fetchr,
+       Yalla, Swvl, Huspy, Zywa, Ziina, Baraka, Stake, Bloom, Mamo, Brightwheel, Emirates NBD, Kitopi Catering, Deriv, Calo]
+  JP: [Mercari, SmartNews, Rakuten, Moneyforward, Money Forward, Paidy, LINE, Woven by Toyota, Preferred Networks, Sansan,
+       freee, SmartHR, Treasure Data, Indeed Japan, PayPay, Wantedly, Ubie, Kraken Technologies, Autify, Beatrust]
+  IE: [Intercom, Stripe, Workhuman, Wayflyer, Tines, Fenergo, Flipdish, Manna, LetsGetChecked, Fire, Cubic Telecom, Personio,
+       HubSpot, Zendesk, Squarespace, Toast, Dropbox, Salesforce, Workday, Etsy, Glofox, Teamwork, Evervault, Kitman Labs,
+       Nory, Pointy, Swoop Funding, Leadership Medica, Zalando, TikTok, Udemy, Coinbase, DoorDash, Airbnb, Mongodb, Datadog,
+       Huckletree, Payzone, Google, Meta, Microsoft, Shopify, Indeed]
+  DK: [Pleo, Lunar, Trustpilot, Unity, Zendesk, Vivino, Too Good To Go, Templafy, Planday, Queue-it, Siteimprove, Peakon,
+       Matter, Corti, Tame, Coinify, Ageras, Penneo, Holo, Hejdoktor, Labster, Plecto, Pandektes, Dixa, LEGO, Maersk, Novo Nordisk,
+       Danske Bank, Netcompany, Contractbook, Tradeshift, Ordrestyring, Firstbase, Monta, Pento]
+  SE: [Spotify, Klarna, King, Tink, Northvolt, Epidemic Sound, Voi, Kry, Truecaller, iZettle, Mentimeter, Sana Labs, Lovable,
+       Einride, Anyfin, Juni, Qasa, Budbee, Instabox, Tibber, Polestar, Volvo Cars, Ericsson, Storytel, Hemnet, Trustly, Funnel,
+       Detectify, Doktor.se, Legora, Depict, Juni Technology, Mynewsdesk, Quinyx,
+       Zettle, "H&M", IKEA, SEB, Scania, Mojang, Paradox Interactive, Embark Studios, Sinch, Voyado, Leaseplan, Telia]
+  "NO": [Kahoot, Oda, Tibber, Vipps, Cognite, Remarkable, Sval, Kolonial, Schibsted, FINN, Unacast, Gelato, Dune Analytics, Strise,
+       Huddly, Easee, Aker BP, DNB, Equinor, Visma,
+       Airthings, Spacemaker, Telenor, Kongsberg, Storebrand, Gjensidige, SpareBank 1, Yara, Norsk Hydro, Adevinta, Kahoot!, Mnemonic]
+  FI: [Wolt, Supercell, Rovio, Oura, Smartly, Aiven, ICEYE, Relex Solutions, Swappie, Varjo, Yousician, Hostaway, Kide Science,
+       Silo AI, Iceye, Framery, Vincit, Futurice, Reaktor, Nokia, Kone, Wärtsilä, MaaS Global, ResQ Club, Zervant,
+       Enfuce, Holvi, Leanheat]
+  LU: [Amazon, PayPal, Talkwalker, Arendt, Docler, Spuerkeess, Kneip, Passbolt, LuxTrust, Ringier,
+       Rakuten, Skype, ArcelorMittal, SES, BGL BNP Paribas, Clearstream, RTL Group, Goodyear, Ferrero, Deloitte Luxembourg,
+       PwC Luxembourg, KPMG Luxembourg, EY Luxembourg, Banque Internationale a Luxembourg, Cargolux, Arendt & Medernach, Cactus, Post Luxembourg]
+  PT: [Feedzai, Talkdesk, OutSystems, Unbabel, Sword Health, Remote, Farfetch, Anchorage Digital, Cleverly, Jumia, Infraspeak,
+       Kitch, Codacy, Utrust, Coverflex, Doutor Finanças, Bairro, Hostelworld, Volkswagen Digital Solutions, Mercedes-Benz.io,
+       Revolut, Kinetikos, Defined.ai, Smartex, Rows,
+       Kevel, Bosch, Siemens]
+  IT: [Satispay, Scalapay, Bending Spoons, Prima, Casavo, Everli, Musixmatch, Tannico, Moneyfarm, Yoox, Subito, Docebo,
+       Contents, Treedom, Jakala, Soldo, Qonto,
+       Fiscozen, Cortilia]
+  ES: [Glovo, Cabify, Typeform, Factorial, Travelperk, Wallapop, Jobandtalent, Idealista, Seedtag, Red Points, Holded, Badi,
+       Paack, Wallbox, Clarity AI, Fever, Kave Home, Lodgify, Tiendanimal, Ontruck, Devo, Tinybird, Freepik, Amenitiz,
+       Preply, Spotahome, Housfy, Payhawk, Perk, Docplanner, N26, Adevinta, King, Skyscanner, Inditex, Revolut]
+  FR: [Doctolib, Qonto, Alan, Back Market, Contentsquare, Mirakl, Swile, Spendesk, Pennylane, Payfit, Malt, Ledger, BlaBlaCar,
+       Dataiku, Mistral AI, Ankorstore, ManoMano, Sorare, Lydia, Agicap, Aircall, Algolia, Ogury, Criteo, Deezer, Hugging Face,
+       Pigment, Swan, Partoo, Shift Technology, Photoroom, Brevo, Libeo, Ornikar, Vinted, Datadog, Spotify]
+  DE: [N26, Trade Republic, Personio, Celonis, GetYourGuide, Delivery Hero, Zalando, HelloFresh, Flix, Raisin, Solaris, Scalable Capital,
+       Contentful, Taxfix, SumUp, Wefox, Enpal, 1Komma5, Forto, Sennder, Moss, Pliant, Mambu, Doctolib, Gorillas, Babbel,
+       commercetools, Grover, Auto1, Tier Mobility, Bitpanda, Billie, Finom, DeepL, Aleph Alpha, Helsing, Parloa, Langfuse,
+       SAP, Choco, Clark, Quantum Systems, Isar Aerospace, Agile Robots, Staffbase, Freeletics, Blinkist, Ecosia, Penta, Upvest, Black Forest Labs, Trivago, Wolt, Tier, Mercedes-Benz Tech Innovation]
+  AT: [Bitpanda, GoStudent, Refurbed, Tractive, Runtastic, Dynatrace, Kaufland, Storyblok, Adverity, Anyline, Byrd,
+       Blockpit, Kununu, Prewave, Planradar, Celonis]
+  BE: [Collibra, Showpad, Odoo, Deliverect, Teamleader, Silverfin, Lighthouse, Aikido Security, Cowboy, Luminus, Payconiq,
+       Lansweeper, Officient, Robovision, Sortlist, Huddle]
+  CH: ["On", Scandit, Nexthink, Beekeeper, GetYourGuide, Climeworks, Frontify, Proton, Sygnum, SEBA Bank, Yokoy, Smallpdf,
+       Wingtra, ANYbotics, Lunar, Swissquote, Revolut, Google Zurich, Ledgy, Shift Technology,
+       Doodle, Taurus, Veezoo, Digitec Galaxus, Zühlke, Roche, Novartis, UBS]
+  NL: [Adyen, Booking.com, Mollie, Bunq, Picnic, Miro, MessageBird, Bird, Bitvavo, Catawiki, Backbase, Mews, Framer, Elastic,
+       Takeaway, Just Eat Takeaway, Uber, Optiver, Flow Traders, IMC Trading, Mews Systems, Payvision, Lightyear, Tiqets, Hiber,
+       WeTransfer, Effectory, Channable, Studocu, Sendcloud, Productboard, Docusign,
+       Booking, Rabobank, ING, ABN AMRO, Bol.com, Coolblue, Philips, ASML, TomTom, Exact, Trengo, Lightspeed, Fastned, Swapfiets, Otrium, Vandebron, Mendix, Bynder, Templafy, Payhawk, Gitlab, Netflix, GetYourGuide]
+  GB: [Monzo, Revolut, Wise, Deliveroo, Starling Bank, GoCardless, Checkout.com, Ocado Technology, Skyscanner, Darktrace,
+       Cleo, Thought Machine, Tide, Zopa, Octopus Energy, Kraken, Marshmallow, Paddle, Synthesia, ElevenLabs, Wayve, PhysicsX,
+       Cera, Multiverse, Beamery, Bloom & Wild, Moonpig, Depop, Farfetch, Trainline, Cazoo, Lendable, Freetrade, Curve, Yapily,
+       TrueLayer, Plaid, Snyk, Tessian, Paddle, Primer, Onfido, Zilch, ClearScore, Moneybox, Butternut Box, Gousto, Faculty,
+       Quantexa, Motorway, Hopin, Granola, Tractable, Lyst, Peak, Signal AI, Huma, Ometria, Unmind, Spendesk, Pleo, Airwallex]
+  US: [OpenAI, Anthropic, Scale AI, Databricks, Stripe, Ramp, Brex, Plaid, Figma, Notion, Airtable, Rippling, Gusto, Deel,
+       Robinhood, Chime, Affirm, Coinbase, Snowflake, Palantir, Anduril, Retool, Vercel, Linear, Asana, Datadog, Twilio, Okta,
+       DoorDash, Instacart, Airbnb, Lyft, Pinterest, Reddit, Discord, Duolingo, Grammarly, Canva, Samsara, Toast, Gong, Glean,
+       Harvey, Perplexity, Hebbia, Sierra, Decagon, Cursor, Replit, Cohere, Mistral, Character.ai, Runway, ElevenLabs, Amazon, Google, Microsoft, Meta, Apple, Netflix, Uber, PayPal, Block, Visa, Mastercard, Goldman Sachs, Morgan Stanley, Capital One, American Express, Walmart Global Tech, Salesforce, Adobe, ServiceNow, Oracle, SAP, Workday, Intuit, NVIDIA, Atlassian, Shopify, Expedia Group, Booking Holdings, eBay, Walmart, Target, Cisco, IBM]
+  IN: [Razorpay, CRED, Swiggy, Zepto, Meesho, PhonePe, Groww, Zerodha, Postman, BrowserStack, Freshworks, Chargebee, Atlan,
+       Rippling India, Sprinklr, InMobi, Flipkart, Myntra, Ola, Uber India, Dunzo, Urban Company, Juspay, Setu, Slice, Jupiter,
+       Fi Money, Ather Energy, Licious, ShareChat, Unacademy, upGrad, Physics Wallah, Hasura, Sarvam AI, Krutrim, Glean India,
+       Atlassian India, Intuit India, Salesforce India, Adobe India, Uber, Stripe India, Databricks India, Zeta, Perfios, Acko, Digit]
+
+max_posting_age_days: 30
+profile:
+  # ----------------------------------------------------------------------------------------------------------------
+  # YOUR PUBLIC CONTACT DETAILS AND CAREER FACTS. Fill these in (or run `python -m jobagent.cli setup`, which asks you).
+  # Everything private (salary, GPA, diversity answers, address...) goes in profile_private.yaml, which git ignores.
+  # The agent only ever writes what you state here, in profile_private.yaml and in your resume PDFs.
+  # ----------------------------------------------------------------------------------------------------------------
+  first_name: ""            # e.g. Jane
+  middle_name: ""           # leave empty if none
+  last_name: ""             # e.g. Doe
+  full_name: ""             # your legal name as forms should show it, e.g. Jane Doe
+  email: ""                 # the address employers should reply to (same as JOBAGENT_EMAIL in .env)
+  phone: ""                 # with country code, e.g. "+44 7700 900123"
+  linkedin: ""              # full URL of your LinkedIn profile, or ""
+  github: ""                # full URL, or ""
+  ai_tools: ""              # one line: which AI tools you use and for what, or ""
+  work_mode: ""             # e.g. "Work from Office", "Hybrid", "Remote"
+  work_history:             # newest first; one line per job, exactly as on your resume. end: present for your current job
+    - {company: "", title: "", start: "YYYY-MM", end: present}
+  exact_dates: ""           # one sentence with every job and degree and its dates (used when a form asks for your timeline)
+  location: ""              # "City, Country", e.g. "Lisbon, Portugal"
+  country: ""               # your home country name, e.g. Portugal
+  home_country: ""          # its 2-letter code, e.g. PT
+  nationality: ""           # e.g. Portuguese
+  citizenship: ""           # country of citizenship, e.g. Portugal
+  city_aliases: []          # other names of your city, e.g. [Lisboa]
+  country_aliases: []       # your country's name in other languages, e.g. [Portugal, Portugalia]
+  timezone: ""              # e.g. "WET (UTC+0)"
+  timezone_aliases: []      # names a time-zone list may use, e.g. [WET, Europe/Lisbon, "+00:00"]
+  home_regions: []          # regions remote jobs may name that include you, e.g. [Europe, EMEA]
+  current_company: ""
+  current_title: ""
+  needs_sponsorship: true   # true if you need a visa / work permit outside the countries below
+  willing_to_relocate: true
+  authorized_countries: []  # countries where you ALREADY hold the right to work, e.g. [Portugal]
+  notice_period: ""         # e.g. "Immediate", "1 month"
+  current_salary: ""        # only used when a form asks for CURRENT pay; "" = never shared
+  salary_expectation: ""    # blank -> salary_expectations per currency (profile_private.yaml), else the ad's range midpoint
+  median_salary: {}         # optional, only figures you trust, e.g. {GB: "GBP 60,000"}
+  years_experience: ""      # e.g. "5"
+  highest_education: ""     # e.g. "Master of Science (MSc)"
+  heard_about: Company careers page
+
+# European job boards (ported from career-ops). Employers are resolved afterwards so applications go to the employer's own site.
+eu_boards:
+  solidjobs_divisions: [it, engineering, marketing, sales, hr, logistics, finances, other]
+  justjoin: true
+  nofluffjobs: true
+  bulldogjob: true
+  jobscz: false      # Czechia is not in your countries list; set true and add CZ (and COUNTRY_HINTS) if you want it
+  pracecz: false
+  czech_keywords: ["product manager", "produktový manažer", "program manager", "projektový manažer", "product owner", "technical program manager"]
+  czech_location: ""
+  max_pages: 10
+  # more boards (all on by default; set false to skip)
+  keywords: ["product manager", "program manager", "product owner", "technical program manager", "forward deployed strategist"]
+  joinup: true
+  dev_rss_hosts: []
+  jobindex: true
+  itjobs: true
+  landingjobs: true
+  vdab: true
+  thehub: true
+  thehub_countries: ["DK", "SE", "NO", "FI"]
+  jobbankca: true
+  mycareersfuture: true
+  japandev: false     # no working public endpoint found (returned 0); off
+
+global_search:
+  keywords: ["product manager", "technical program manager", "product owner", "program manager", "forward deployed strategist",
+             "technical product manager", "senior product manager"]
+  workable: true            # jobs.workable.com: every company hiring through Workable, per country
+  workable_pages: 5
+  workable_pages_europe: 10
+  eures: true               # EU/EEA public employment services (DK, FI, NO, IE, LU, PT, SE ... and the big EU countries)
+  eures_countries: []       # empty = every EU/EEA country in `countries`
+  eures_pages: 8
+  eures_detail_limit: 40    # ads whose employer apply link is looked up (EURES asks for 10 s between requests)
+  himalayas: true
+  himalayas_pages: 5
+  remote_boards: true
+  amazon: true
+  zalando: true
+
+# Where Claude API calls are allowed (true = on). Scoring/ranking is keyword-based; AI only writes content.
+ai:
+  rephrase: true      # reword resume lines to the job ad's wording (1 call per application)
+  cover_letter: true  # cover letters (1-2 calls per application that asks for one; false = fact-only template, 0 calls)
+  answers: true       # draft answers to open form questions the rules can't answer (only for unanswered ones, cached per job)
+  max_questions: 30   # questions that saved answers + rules can't cover are answered in ONE AI call per form (at most this many)
+  rephrase_min_score: 8.0   # AI resume rewording only when job-ad keywords are missing AND the job scores at least this
+
+# Browser used for applying. Your installed Chrome, visible windows (sites reject headless robots more often).
+browser:
+  headless: false
+  channel: chrome

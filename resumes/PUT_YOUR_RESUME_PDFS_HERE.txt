@@ -1,0 +1,9 @@
+Put your resume PDF(s) in this folder.
+
+- One PDF is enough. Several are fine too, one per kind of role, named by type, e.g.
+  Product_Manager.pdf, Program_Manager.pdf, Product_Owner.pdf
+- The agent uses only the facts in these files. It picks, reorders and rewords them for each job, never adds new ones.
+- After adding or changing a PDF, run:   python -m jobagent.cli init resumes/*.pdf
+  (or run `python -m jobagent.cli setup` and press Enter at the resume question).
+- Tailored resumes the agent makes are saved in resumes/tailored/.
+- Nothing in this folder is uploaded to git, except this note.
